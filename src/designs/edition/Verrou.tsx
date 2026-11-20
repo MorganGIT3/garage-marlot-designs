@@ -170,9 +170,9 @@ export function Verrou() {
               <motion.button
                 key={t}
                 type="button"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.4, delay: 0.5 + i * 0.03 }}
+                initial={{ y: 8 }}
+                animate={{ y: 0 }}
+                transition={{ duration: 0.5, delay: 0.45 + i * 0.03, ease: EASE_EDITION }}
                 whileTap={{ scale: 0.94 }}
                 onClick={() => s.appuyer(t)}
                 disabled={s.verif || (t === "ok" && s.code.length < 4)}
