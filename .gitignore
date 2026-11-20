@@ -1,0 +1,14 @@
+node_modules
+dist
+*.local
+.env
+.env.*
+!.env.example
+.vercel
+.netlify
+supabase/.temp
+supabase/.branches
+.DS_Store
+
+.vercel
+.env*

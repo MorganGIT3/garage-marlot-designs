@@ -1,0 +1,11 @@
+# Configuration Supabase CLI pour le Garage Marlot.
+# Les deux fonctions sont déployées sans vérification JWT :
+#  - « garage » vérifie elle-même le code PIN (en-tête x-garage-pin) ;
+#  - « sms-entrant » vérifie la signature Twilio.
+project_id = "garage-marlot"
+
+[functions.garage]
+verify_jwt = false
+
+[functions.sms-entrant]
+verify_jwt = false

@@ -1,0 +1,394 @@
+/* ==================================================================================
+   ÉDITION — le garage raconté comme un magazine.
+   Papier chaud, encre noire, vermillon. Instrument Serif pour les titres,
+   Schibsted Grotesk pour le texte courant, IBM Plex Mono pour les chiffres et les folios.
+   ================================================================================== */
+
+:root[data-design="edition"] {
+  color-scheme: light;
+
+  --font-sans: "Schibsted Grotesk Variable", "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-titres: "Instrument Serif", "Iowan Old Style", "Times New Roman", serif;
+  --font-chiffres: "IBM Plex Mono", ui-monospace, monospace;
+  --font-etiquettes: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-fond: #f2efe8;
+  --color-carte: #faf8f3;
+  --color-carte-2: #ece8df;
+  --color-carte-3: #e3ded3;
+  --color-ligne: #d9d4c9;
+  --color-ligne-2: #bfb9ad;
+  --color-texte: #141414;
+  --color-doux: #5a564e;
+  --color-pale: #8c877d;
+  --color-bleu: #ff4f1a;
+  --color-bleu-clair: #d23c0a;
+  --color-bleu-fonce: #b3330a;
+  --color-bleu-texte: #7a2606;
+  --color-vert: #1d7a4b;
+  --color-vert-texte: #166338;
+  --color-ambre: #e39a10;
+  --color-ambre-texte: #8a5800;
+  --color-rouge: #d42a1f;
+  --color-rouge-texte: #b01f18;
+  --color-violet: #5944a6;
+  --color-champ: #fffdf8;
+  --color-nav: #f2efe8;
+  --color-colonne: #e9e5db;
+  --color-sur-accent: #ffffff;
+  --color-sur-vert: #ffffff;
+  --color-sur-ambre: #1d1400;
+  --color-voile: #141414;
+
+  --radius-xs: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --radius-3xl: 0px;
+  --radius-4xl: 0px;
+
+  --anneau: rgb(20 20 20 / 0.12);
+  --ombre-accent: rgb(20 20 20 / 0.28);
+  --graphique-barre: #141414;
+  --graphique-survol: rgb(20 20 20 / 0.05);
+
+  --background: #f2efe8;
+  --foreground: #141414;
+  --primary: #141414;
+  --border: #d9d4c9;
+}
+
+/* ------------------------------------------------------------------ papier */
+[data-design="edition"] body {
+  font-feature-settings: normal;
+  background-color: var(--color-fond);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.35  0 0 0 0 0.3  0 0 0 0 0.22  0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23g)' opacity='0.16'/></svg>");
+}
+[data-design="edition"] ::selection {
+  background: #ff4f1a;
+  color: #fff;
+}
+[data-design="edition"] :focus-visible {
+  outline: 2px solid #141414;
+  outline-offset: 2px;
+}
+[data-design="edition"] .scrollbar-fine {
+  scrollbar-color: #bfb9ad transparent;
+}
+
+/* ------------------------------------------------------------------ typographie */
+[data-design="edition"] h1,
+[data-design="edition"] h2 {
+  font-family: var(--font-titres);
+  font-weight: 400;
+  font-synthesis: none;
+  letter-spacing: -0.012em;
+}
+[data-design="edition"] .page-conteneur h2:not(.ed-titre) {
+  font-size-adjust: ex-height 0.5;
+  line-height: 1;
+}
+[data-design="edition"] h3 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+[data-design="edition"] .ed-titre {
+  font-family: var(--font-titres);
+  font-weight: 400;
+  font-synthesis: none;
+  letter-spacing: -0.018em;
+}
+[data-design="edition"] .ed-titre em,
+[data-design="edition"] .ed-italique {
+  font-style: italic;
+}
+[data-design="edition"] .ed-mono {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+[data-design="edition"] .ed-lettrine {
+  float: left;
+  margin: 0.08em 0.1em -0.1em 0;
+  font-family: var(--font-titres);
+  font-size: 3.4em;
+  line-height: 0.78;
+  color: var(--color-bleu);
+}
+[data-design="edition"] .ed-contour {
+  font-family: var(--font-titres);
+  font-style: italic;
+  color: transparent;
+  -webkit-text-stroke: 1.2px var(--color-bleu);
+}
+[data-design="edition"] .tabular {
+  letter-spacing: -0.02em;
+}
+
+/* ------------------------------------------------------------------ cartes & surfaces */
+[data-design="edition"] .carte {
+  background: var(--color-carte);
+  border: 1px solid var(--color-ligne-2);
+  border-radius: 0;
+  box-shadow: none;
+}
+[data-design="edition"] .lueur,
+[data-design="edition"] .lueur-verte,
+[data-design="edition"] .lueur-ambre {
+  box-shadow: none;
+}
+[data-design="edition"] .halo {
+  display: none;
+}
+[data-design="edition"] .fond-grille {
+  background-image: none;
+}
+[data-design="edition"] .texte-degrade {
+  background: none;
+  color: var(--color-bleu);
+  -webkit-text-fill-color: currentColor;
+  font-style: italic;
+}
+
+/* ------------------------------------------------------------------ boutons */
+[data-design="edition"] .btn {
+  border-radius: 0;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+[data-design="edition"] .btn-primaire {
+  background: var(--color-texte);
+  color: var(--color-fond);
+  box-shadow: none;
+}
+[data-design="edition"] .btn-primaire:hover {
+  background: var(--color-bleu);
+  color: #fff;
+  filter: none;
+}
+[data-design="edition"] .btn-secondaire {
+  background: transparent;
+  border-color: var(--color-texte);
+}
+[data-design="edition"] .btn-secondaire:hover {
+  background: var(--color-texte);
+  color: var(--color-fond);
+}
+[data-design="edition"] .btn-contour {
+  border-color: var(--color-texte);
+}
+[data-design="edition"] .btn-vert {
+  background: var(--color-vert);
+  color: #fff;
+  box-shadow: none;
+}
+[data-design="edition"] .btn-ambre {
+  box-shadow: none;
+}
+[data-design="edition"] .btn-danger {
+  background: transparent;
+  border-color: var(--color-rouge);
+}
+[data-design="edition"] .micro {
+  background: var(--color-texte);
+  color: var(--color-fond);
+  box-shadow: 0 0 0 6px rgb(255 79 26 / 0.16);
+}
+[data-design="edition"] .micro-actif {
+  background: var(--color-bleu);
+  color: #fff;
+}
+
+/* ------------------------------------------------------------------ petites pièces */
+[data-design="edition"] .pastille {
+  border-radius: 0;
+  background: transparent;
+  padding: 3px 7px 2px;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+[data-design="edition"] .pastille-point {
+  border-radius: 0;
+}
+[data-design="edition"] .tuile {
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 0;
+}
+[data-design="edition"] .kpi .tuile {
+  display: none;
+}
+[data-design="edition"] .champ {
+  border-radius: 0;
+  background: var(--color-champ);
+  border-color: var(--color-ligne-2);
+}
+[data-design="edition"] .champ:focus {
+  border-color: var(--color-texte);
+  box-shadow: 0 0 0 1px var(--color-texte);
+}
+[data-design="edition"] .etiquette {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+[data-design="edition"] .segmente {
+  background: transparent;
+  border: 1px solid var(--color-texte);
+  border-radius: 0;
+  padding: 0;
+}
+[data-design="edition"] .segmente-actif {
+  background: var(--color-texte);
+  border-radius: 0;
+  box-shadow: none;
+}
+[data-design="edition"] .segmente button:has(.segmente-actif) {
+  color: var(--color-fond);
+}
+[data-design="edition"] .interrupteur,
+[data-design="edition"] .interrupteur-bouton {
+  border-radius: 0;
+}
+[data-design="edition"] .interrupteur[data-state="checked"] {
+  background: var(--color-texte);
+  border-color: var(--color-texte);
+}
+[data-design="edition"] .progression-pastille {
+  border-radius: 0;
+}
+[data-design="edition"] .progression-actif {
+  background: var(--color-texte);
+  border-color: var(--color-texte);
+  color: var(--color-fond);
+}
+[data-design="edition"] .progression-trait {
+  height: 1px;
+  border-radius: 0;
+}
+
+/* ------------------------------------------------------------------ chiffres */
+[data-design="edition"] .kpi-titre {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+[data-design="edition"] .kpi-valeur {
+  font-family: var(--font-titres);
+  font-weight: 400;
+  font-size: 46px;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+[data-design="edition"] .kpi-valeur .tabular,
+[data-design="edition"] .ed-titre .tabular,
+[data-design="edition"] .chiffre-economie .tabular {
+  font-family: inherit;
+  letter-spacing: inherit;
+}
+[data-design="edition"] .economie-carte {
+  border: 1px solid var(--color-texte);
+  border-top-width: 4px;
+}
+[data-design="edition"] .chiffre-economie {
+  font-family: var(--font-titres);
+  font-weight: 400;
+  font-style: italic;
+  font-size: 84px;
+  letter-spacing: -0.03em;
+  color: var(--color-vert);
+}
+
+/* ------------------------------------------------------------------ IA au travail */
+[data-design="edition"] .etat-ia {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-texte);
+}
+[data-design="edition"] .etat-ia-signe > span {
+  border: 0;
+  border-radius: 0;
+  background: var(--color-bleu);
+  animation: ed-clignote 0.9s steps(1) infinite;
+}
+@keyframes ed-clignote {
+  50% {
+    opacity: 0;
+  }
+}
+[data-design="edition"] .bord-ia::before {
+  padding: 2px;
+  background: conic-gradient(from var(--angle), transparent 0deg, transparent 190deg, #ff4f1a 290deg, #141414 360deg);
+}
+[data-design="edition"] .bord-ia::after {
+  display: none;
+}
+
+/* ------------------------------------------------------------------ panneaux */
+[data-design="edition"] .feuille {
+  border-radius: 0;
+  background: var(--color-carte);
+  border-top: 3px solid var(--color-texte);
+}
+@media (min-width: 768px) {
+  [data-design="edition"] .feuille {
+    border: 1px solid var(--color-texte);
+    box-shadow: 10px 10px 0 var(--color-texte);
+  }
+}
+[data-design="edition"] .feuille-titre {
+  font-family: var(--font-titres);
+  font-weight: 400;
+  font-size: 30px;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+}
+[data-design="edition"] .feuille-voile {
+  backdrop-filter: none;
+  background: rgb(20 20 20 / 0.45);
+}
+:root[data-design="edition"] [data-sonner-toaster][data-sonner-theme] {
+  --normal-bg: #141414;
+  --normal-border: #141414;
+  --normal-text: #f2efe8;
+  --border-radius: 0px;
+}
+[data-design="edition"] .toast-garage {
+  box-shadow: 6px 6px 0 #ff4f1a;
+}
+
+/* ------------------------------------------------------------------ voitures : gravure */
+[data-design="edition"] .sil-reflet,
+[data-design="edition"] .sil-vitres-reflet {
+  display: none;
+}
+[data-design="edition"] .sil-corps {
+  stroke: #141414;
+  stroke-width: 0.9;
+}
+[data-design="edition"] .sil-ombre {
+  opacity: 0.45;
+}
+
+/* Hauteur du bandeau téléphone (barres collantes des pages) */
+:root[data-design="edition"] {
+  --haut-mobile: 82px;
+}
+
+:root[data-design="edition"] {
+  --rayon-bloc: 0px;
+  --rayon-feuille: 0px;
+}
