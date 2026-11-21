@@ -31,5 +31,7 @@ export async function chargerDesign(): Promise<ModuleDesign> {
   const module = (await CHARGEURS[nom]()).default;
   document.documentElement.dataset.design = nom;
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", module.couleurTheme);
+  const icone = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
+  if (icone) icone.href = `data:image/svg+xml,${encodeURIComponent(module.icone)}`;
   return module;
 }

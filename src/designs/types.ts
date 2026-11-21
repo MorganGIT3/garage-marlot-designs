@@ -25,6 +25,8 @@ export interface ModuleDesign {
   nom: NomDesign;
   libelle: string;
   couleurTheme: string;
+  /** Icône d'onglet (SVG). */
+  icone: string;
   Logo: ComponentType<PropsLogo>;
   Coquille: ComponentType;
   Verrou: ComponentType;
