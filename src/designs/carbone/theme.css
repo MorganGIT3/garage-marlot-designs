@@ -1,0 +1,391 @@
+/* ==================================================================================
+   CARBONE — le garage filmé comme une voiture de prestige.
+   Noir profond, blanc cassé, laiton. Archivo très large en capitales espacées,
+   des filets d'un pixel, beaucoup de vide, des mouvements lents.
+   ================================================================================== */
+
+:root[data-design="carbone"] {
+  color-scheme: dark;
+
+  --font-sans: "Archivo Variable", "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-titres: "Archivo Variable", "Archivo", ui-sans-serif, sans-serif;
+  --font-chiffres: "Archivo Variable", "Archivo", ui-sans-serif, sans-serif;
+  --font-etiquettes: "Archivo Variable", "Archivo", ui-sans-serif, sans-serif;
+
+  --color-fond: #0a0a0a;
+  --color-carte: #101011;
+  --color-carte-2: #151516;
+  --color-carte-3: #1c1c1e;
+  --color-ligne: #222224;
+  --color-ligne-2: #323235;
+  --color-texte: #edeae3;
+  --color-doux: #9a968d;
+  --color-pale: #64615b;
+  --color-bleu: #e2ae52;
+  --color-bleu-clair: #efc77c;
+  --color-bleu-fonce: #b8862e;
+  --color-bleu-texte: #f6dfa8;
+  --color-vert: #79c7a0;
+  --color-vert-texte: #9bd8b8;
+  --color-ambre: #e39b3a;
+  --color-ambre-texte: #f0b565;
+  --color-rouge: #e0614f;
+  --color-rouge-texte: #f08a7a;
+  --color-violet: #a99bd6;
+  --color-champ: #0d0d0e;
+  --color-nav: #080808;
+  --color-colonne: #0e0e0f;
+  --color-sur-accent: #0a0a0a;
+  --color-sur-vert: #04140c;
+  --color-sur-ambre: #1f1200;
+  --color-voile: #000000;
+
+  --radius-xs: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --radius-3xl: 0px;
+  --rayon-bloc: 0px;
+  --rayon-feuille: 0px;
+
+  --anneau: rgb(226 174 82 / 0.18);
+  --ombre-accent: rgb(226 174 82 / 0.25);
+  --graphique-barre: #e2ae52;
+  --graphique-survol: rgb(237 234 227 / 0.04);
+
+  --haut-mobile: 60px;
+
+  --laiton: linear-gradient(100deg, #f6dfa8 0%, #e2ae52 45%, #b8862e 75%, #f0c977 100%);
+}
+
+/* ------------------------------------------------------------------ noir profond, grain, vignette */
+[data-design="carbone"] body {
+  font-feature-settings: normal;
+  font-stretch: 100%;
+  background-color: var(--color-fond);
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23g)' opacity='0.035'/></svg>"),
+    radial-gradient(120% 90% at 50% 0%, #141414 0%, #0a0a0a 60%);
+  background-attachment: fixed;
+}
+[data-design="carbone"] ::selection {
+  background: #e2ae52;
+  color: #0a0a0a;
+}
+[data-design="carbone"] :focus-visible {
+  outline: 1px solid #e2ae52;
+  outline-offset: 3px;
+}
+[data-design="carbone"] .scrollbar-fine {
+  scrollbar-color: #323235 transparent;
+}
+
+/* ------------------------------------------------------------------ typographie */
+[data-design="carbone"] h1,
+[data-design="carbone"] h2,
+[data-design="carbone"] .cb-titre {
+  font-family: var(--font-titres);
+  font-stretch: 125%;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.035em;
+}
+[data-design="carbone"] h3 {
+  font-family: var(--font-titres);
+  font-stretch: 112%;
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-doux);
+}
+[data-design="carbone"] .cb-micro {
+  font-stretch: 112%;
+  font-weight: 600;
+  font-size: 10px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+}
+[data-design="carbone"] .cb-fin {
+  font-stretch: 125%;
+  font-weight: 250;
+}
+[data-design="carbone"] .cb-laiton {
+  background: var(--laiton);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+[data-design="carbone"] .tabular {
+  font-stretch: 110%;
+}
+[data-design="carbone"] .cb-reflet {
+  position: relative;
+  overflow: hidden;
+}
+[data-design="carbone"] .cb-reflet::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgb(255 244 220 / 0.16) 50%, transparent 65%);
+  transform: translateX(-120%);
+  animation: cb-balayage 5.5s cubic-bezier(0.6, 0, 0.2, 1) 0.6s infinite;
+  pointer-events: none;
+}
+@keyframes cb-balayage {
+  0% {
+    transform: translateX(-120%);
+  }
+  45%,
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+/* ------------------------------------------------------------------ surfaces */
+[data-design="carbone"] .carte {
+  background: linear-gradient(180deg, #111112 0%, #0d0d0e 100%);
+  border: 1px solid var(--color-ligne);
+  border-radius: 0;
+  box-shadow: none;
+}
+[data-design="carbone"] .lueur,
+[data-design="carbone"] .lueur-verte,
+[data-design="carbone"] .lueur-ambre {
+  box-shadow: none;
+}
+[data-design="carbone"] .halo {
+  display: none;
+}
+[data-design="carbone"] .fond-grille {
+  background-image: none;
+}
+[data-design="carbone"] .texte-degrade {
+  background: var(--laiton);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+[data-design="carbone"] .economie-carte {
+  border-color: #2e3a33;
+  background: radial-gradient(80% 120% at 100% 0%, rgb(121 199 160 / 0.08), transparent 60%), #0d0d0e;
+}
+[data-design="carbone"] .choix-depart {
+  background: radial-gradient(70% 110% at 100% 0%, rgb(226 174 82 / 0.07), transparent 60%), #0d0d0e;
+}
+
+/* ------------------------------------------------------------------ boutons */
+[data-design="carbone"] .btn {
+  border-radius: 0;
+  font-stretch: 115%;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-design="carbone"] .btn-sm {
+  font-size: 10.5px;
+}
+[data-design="carbone"] .btn-md {
+  font-size: 11px;
+}
+[data-design="carbone"] .btn-lg,
+[data-design="carbone"] .btn-xl {
+  font-size: 12px;
+}
+[data-design="carbone"] .btn-primaire {
+  background: #e2ae52;
+  color: #0a0a0a;
+  box-shadow: none;
+}
+[data-design="carbone"] .btn-primaire:hover {
+  background: #efc77c;
+  filter: none;
+}
+[data-design="carbone"] .btn-secondaire,
+[data-design="carbone"] .btn-contour {
+  background: transparent;
+  border: 1px solid #3a3a3d;
+}
+[data-design="carbone"] .btn-secondaire:hover,
+[data-design="carbone"] .btn-contour:hover {
+  border-color: #e2ae52;
+  background: transparent;
+  color: #efc77c;
+}
+[data-design="carbone"] .btn-vert {
+  background: #79c7a0;
+  color: #04140c;
+  box-shadow: none;
+}
+[data-design="carbone"] .btn-ambre {
+  box-shadow: none;
+}
+[data-design="carbone"] .btn-danger {
+  background: transparent;
+}
+[data-design="carbone"] .micro {
+  background: transparent;
+  color: #e2ae52;
+  border: 1px solid #e2ae52;
+  box-shadow: 0 0 0 10px rgb(226 174 82 / 0.05);
+}
+[data-design="carbone"] .micro-actif {
+  background: #e2ae52;
+  color: #0a0a0a;
+}
+
+/* ------------------------------------------------------------------ petites pièces */
+[data-design="carbone"] .pastille {
+  border-radius: 0;
+  background: transparent;
+  padding: 3px 8px;
+  font-stretch: 112%;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+[data-design="carbone"] .pastille-point {
+  border-radius: 0;
+}
+[data-design="carbone"] .tuile {
+  border-radius: 0;
+  background: transparent;
+  border: 1px solid #2c2c2f;
+}
+[data-design="carbone"] .champ {
+  border-radius: 0;
+  background: #0d0d0e;
+  border-color: #2c2c2f;
+}
+[data-design="carbone"] .champ:focus {
+  border-color: #e2ae52;
+  box-shadow: none;
+}
+[data-design="carbone"] .etiquette {
+  font-stretch: 112%;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+[data-design="carbone"] .segmente {
+  border-radius: 0;
+  background: transparent;
+  border-color: #2c2c2f;
+}
+[data-design="carbone"] .segmente-actif {
+  border-radius: 0;
+  background: transparent;
+  box-shadow: inset 0 -1px 0 #e2ae52;
+}
+[data-design="carbone"] .segmente button {
+  font-stretch: 112%;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+[data-design="carbone"] .segmente button:has(.segmente-actif) {
+  color: #efc77c;
+}
+[data-design="carbone"] .interrupteur,
+[data-design="carbone"] .interrupteur-bouton {
+  border-radius: 0;
+}
+[data-design="carbone"] .interrupteur[data-state="checked"] {
+  background: #e2ae52;
+  border-color: #e2ae52;
+}
+[data-design="carbone"] .interrupteur[data-state="checked"] .interrupteur-bouton {
+  background: #0a0a0a;
+}
+[data-design="carbone"] .progression-pastille {
+  border-radius: 0;
+}
+[data-design="carbone"] .progression-trait {
+  height: 1px;
+  border-radius: 0;
+}
+
+/* ------------------------------------------------------------------ chiffres */
+[data-design="carbone"] .kpi-titre {
+  font-stretch: 112%;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+[data-design="carbone"] .kpi-valeur {
+  font-stretch: 125%;
+  font-weight: 250;
+  font-size: 40px;
+  letter-spacing: -0.01em;
+}
+[data-design="carbone"] .kpi-valeur .tabular,
+[data-design="carbone"] .chiffre-economie .tabular {
+  font-stretch: inherit;
+  font-weight: inherit;
+}
+[data-design="carbone"] .chiffre-economie {
+  font-stretch: 125%;
+  font-weight: 200;
+  font-size: 70px;
+  letter-spacing: -0.02em;
+  color: var(--color-vert);
+}
+
+/* ------------------------------------------------------------------ IA au travail */
+[data-design="carbone"] .etat-ia {
+  font-stretch: 112%;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #efc77c;
+}
+[data-design="carbone"] .etat-ia-signe > span {
+  border-width: 1px;
+}
+[data-design="carbone"] .bord-ia::before {
+  padding: 1px;
+  background: conic-gradient(from var(--angle), transparent 0deg, transparent 200deg, #b8862e 280deg, #f6dfa8 320deg, transparent 360deg);
+}
+[data-design="carbone"] .bord-ia::after {
+  background: conic-gradient(from var(--angle), transparent 0deg, rgb(226 174 82 / 0.35) 300deg, transparent 360deg);
+  opacity: 0.35;
+}
+
+/* ------------------------------------------------------------------ panneaux */
+[data-design="carbone"] .feuille {
+  border-radius: 0;
+  background: #0e0e0f;
+  border-color: #2c2c2f;
+}
+[data-design="carbone"] .feuille-titre {
+  font-stretch: 125%;
+  font-weight: 500;
+  font-size: 17px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+[data-design="carbone"] .feuille-voile {
+  background: rgb(0 0 0 / 0.75);
+}
+:root[data-design="carbone"] [data-sonner-toaster][data-sonner-theme] {
+  --normal-bg: #111112;
+  --normal-border: #e2ae52;
+  --normal-text: #edeae3;
+  --border-radius: 0px;
+}
+
+/* ------------------------------------------------------------------ voitures : carrosserie sombre */
+[data-design="carbone"] .silhouette {
+  filter: saturate(0.75) brightness(0.92);
+}
+[data-design="carbone"] .cb-phares .sil-phare {
+  fill: #fffaf0;
+  filter: drop-shadow(0 0 3px #fff3d6) drop-shadow(0 0 8px #e2ae52);
+}
