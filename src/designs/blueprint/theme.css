@@ -1,0 +1,421 @@
+/* ==================================================================================
+   BLUEPRINT — le garage dessiné comme un plan de bureau d'études.
+   Bleu de tirage, traits blancs, cotes, cartouche. Le rouge « redline » pour agir.
+   IBM Plex Sans Condensed pour les titres, Plex Sans pour le texte, Plex Mono pour les cotes.
+   ================================================================================== */
+
+:root[data-design="blueprint"] {
+  color-scheme: dark;
+
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-titres: "IBM Plex Sans Condensed", "Arial Narrow", sans-serif;
+  --font-chiffres: "IBM Plex Mono", ui-monospace, monospace;
+  --font-etiquettes: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-fond: #0b2b5c;
+  --color-carte: #0d3168;
+  --color-carte-2: #113872;
+  --color-carte-3: #17417f;
+  --color-ligne: #2b5390;
+  --color-ligne-2: #4570ac;
+  --color-texte: #eaf2ff;
+  --color-doux: #a8c0e6;
+  --color-pale: #7290c2;
+  --color-bleu: #ff6b3d;
+  --color-bleu-clair: #ff9d7c;
+  --color-bleu-fonce: #e04f22;
+  --color-bleu-texte: #ffd1c2;
+  --color-vert: #57e3a2;
+  --color-vert-texte: #84f0bf;
+  --color-ambre: #ffc857;
+  --color-ambre-texte: #ffd88a;
+  --color-rouge: #ff5d5d;
+  --color-rouge-texte: #ff9a9a;
+  --color-violet: #c4a8ff;
+  --color-champ: #0a2856;
+  --color-nav: #092450;
+  --color-colonne: #0c2e62;
+  --color-sur-accent: #ffffff;
+  --color-sur-vert: #032215;
+  --color-sur-ambre: #2a1a00;
+  --color-voile: #03132c;
+
+  --radius-xs: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --radius-3xl: 0px;
+  --rayon-bloc: 0px;
+  --rayon-feuille: 0px;
+
+  --anneau: rgb(127 216 255 / 0.25);
+  --ombre-accent: rgb(127 216 255 / 0.3);
+  --graphique-barre: #cfe6ff;
+  --graphique-survol: rgb(127 216 255 / 0.08);
+
+  --haut-mobile: 50px;
+  --bas-mobile: calc(62px + env(safe-area-inset-bottom));
+
+  --trait: #cfe6ff;
+  --cyan: #7fd8ff;
+  --bp-coins:
+    linear-gradient(var(--trait), var(--trait)) top left / 12px 1.5px no-repeat,
+    linear-gradient(var(--trait), var(--trait)) top left / 1.5px 12px no-repeat,
+    linear-gradient(var(--trait), var(--trait)) top right / 12px 1.5px no-repeat,
+    linear-gradient(var(--trait), var(--trait)) top right / 1.5px 12px no-repeat,
+    linear-gradient(var(--trait), var(--trait)) bottom left / 12px 1.5px no-repeat,
+    linear-gradient(var(--trait), var(--trait)) bottom left / 1.5px 12px no-repeat,
+    linear-gradient(var(--trait), var(--trait)) bottom right / 12px 1.5px no-repeat,
+    linear-gradient(var(--trait), var(--trait)) bottom right / 1.5px 12px no-repeat;
+  --bp-hachures: repeating-linear-gradient(-45deg, rgb(207 230 255 / 0.55) 0 1.2px, transparent 1.2px 6px);
+}
+
+/* ------------------------------------------------------------------ papier calque bleu */
+[data-design="blueprint"] body {
+  font-feature-settings: normal;
+  background-color: var(--color-fond);
+  background-image:
+    radial-gradient(120% 80% at 50% 0%, rgb(255 255 255 / 0.05), transparent 70%),
+    linear-gradient(rgb(207 230 255 / 0.085) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(207 230 255 / 0.085) 1px, transparent 1px),
+    linear-gradient(rgb(207 230 255 / 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(207 230 255 / 0.035) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    96px 96px,
+    96px 96px,
+    16px 16px,
+    16px 16px;
+  background-attachment: fixed;
+}
+[data-design="blueprint"] ::selection {
+  background: #ff6b3d;
+  color: #fff;
+}
+[data-design="blueprint"] :focus-visible {
+  outline: 1.5px dashed var(--cyan);
+  outline-offset: 3px;
+}
+[data-design="blueprint"] .scrollbar-fine {
+  scrollbar-color: #4570ac transparent;
+}
+
+/* ------------------------------------------------------------------ typographie */
+[data-design="blueprint"] h1,
+[data-design="blueprint"] h2,
+[data-design="blueprint"] h3,
+[data-design="blueprint"] .bp-titre {
+  font-family: var(--font-titres);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.035em;
+}
+[data-design="blueprint"] .bp-mono {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+[data-design="blueprint"] .tabular {
+  letter-spacing: -0.01em;
+}
+[data-design="blueprint"] .bp-coins {
+  background: var(--bp-coins);
+}
+[data-design="blueprint"] .bp-hachures {
+  background: var(--bp-hachures);
+}
+[data-design="blueprint"] .bp-trait {
+  stroke: var(--trait);
+  fill: none;
+}
+
+/* ------------------------------------------------------------------ cartes : cadres de plan */
+[data-design="blueprint"] .carte {
+  background: var(--bp-coins), rgb(13 49 104 / 0.82);
+  border: 1px solid rgb(207 230 255 / 0.28);
+  border-radius: 0;
+  box-shadow: none;
+}
+[data-design="blueprint"] .lueur,
+[data-design="blueprint"] .lueur-verte,
+[data-design="blueprint"] .lueur-ambre {
+  box-shadow: none;
+}
+[data-design="blueprint"] .halo {
+  display: none;
+}
+[data-design="blueprint"] .fond-grille {
+  background-image: none;
+}
+[data-design="blueprint"] .texte-degrade {
+  background: none;
+  color: var(--cyan);
+  -webkit-text-fill-color: currentColor;
+}
+[data-design="blueprint"] .economie-carte {
+  border-color: var(--color-vert);
+}
+
+/* ------------------------------------------------------------------ boutons */
+[data-design="blueprint"] .btn {
+  border-radius: 0;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+[data-design="blueprint"] .btn-sm {
+  font-size: 11.5px;
+}
+[data-design="blueprint"] .btn-md {
+  font-size: 12.5px;
+}
+[data-design="blueprint"] .btn-lg,
+[data-design="blueprint"] .btn-xl {
+  font-size: 13.5px;
+}
+[data-design="blueprint"] .btn-primaire {
+  background: #ff6b3d;
+  color: #fff;
+  box-shadow: 4px 4px 0 rgb(3 19 44 / 0.6);
+}
+[data-design="blueprint"] .btn-primaire:hover {
+  background: #ff7d53;
+  filter: none;
+}
+[data-design="blueprint"] .btn-secondaire,
+[data-design="blueprint"] .btn-contour {
+  background: transparent;
+  border: 1px solid var(--trait);
+  color: var(--trait);
+}
+[data-design="blueprint"] .btn-secondaire:hover,
+[data-design="blueprint"] .btn-contour:hover {
+  background: rgb(207 230 255 / 0.1);
+}
+[data-design="blueprint"] .btn-fantome:hover {
+  background: rgb(207 230 255 / 0.08);
+}
+[data-design="blueprint"] .btn-vert {
+  background: #57e3a2;
+  color: #032215;
+  box-shadow: 4px 4px 0 rgb(3 19 44 / 0.6);
+}
+[data-design="blueprint"] .btn-ambre {
+  box-shadow: none;
+}
+[data-design="blueprint"] .btn-danger {
+  background: transparent;
+  border-color: var(--color-rouge);
+}
+[data-design="blueprint"] .micro {
+  background: transparent;
+  color: var(--trait);
+  border: 1.5px solid var(--trait);
+  box-shadow: 0 0 0 6px rgb(207 230 255 / 0.06);
+}
+[data-design="blueprint"] .micro-actif {
+  background: #ff6b3d;
+  border-color: #ff6b3d;
+  color: #fff;
+}
+
+/* ------------------------------------------------------------------ petites pièces */
+[data-design="blueprint"] .pastille {
+  border-radius: 0;
+  background: transparent;
+  padding: 2px 7px;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+[data-design="blueprint"] .pastille-point {
+  border-radius: 0;
+  transform: rotate(45deg);
+}
+[data-design="blueprint"] .tuile {
+  border-radius: 0;
+  background: transparent;
+  border: 1px solid currentColor;
+}
+[data-design="blueprint"] .champ {
+  border-radius: 0;
+  background: rgb(10 40 86 / 0.85);
+  border: 1px dashed rgb(207 230 255 / 0.45);
+}
+[data-design="blueprint"] .champ:focus {
+  border-style: solid;
+  border-color: var(--cyan);
+}
+[data-design="blueprint"] .etiquette {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+[data-design="blueprint"] .segmente {
+  border-radius: 0;
+  background: transparent;
+  border: 1px solid rgb(207 230 255 / 0.45);
+}
+[data-design="blueprint"] .segmente-actif {
+  border-radius: 0;
+  background: var(--bp-hachures), rgb(207 230 255 / 0.12);
+  box-shadow: inset 0 0 0 1px var(--trait);
+}
+[data-design="blueprint"] .segmente button {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+[data-design="blueprint"] .interrupteur,
+[data-design="blueprint"] .interrupteur-bouton {
+  border-radius: 0;
+}
+[data-design="blueprint"] .interrupteur[data-state="checked"] {
+  background: #ff6b3d;
+  border-color: #ff6b3d;
+}
+[data-design="blueprint"] .progression-pastille {
+  border-radius: 0;
+}
+[data-design="blueprint"] .progression-trait {
+  height: 1px;
+  border-radius: 0;
+}
+
+/* ------------------------------------------------------------------ chiffres */
+[data-design="blueprint"] .kpi-titre {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+[data-design="blueprint"] .kpi-valeur {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-weight: 500;
+  font-size: 34px;
+  letter-spacing: -0.04em;
+}
+[data-design="blueprint"] .chiffre-economie {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-weight: 500;
+  font-size: 64px;
+  letter-spacing: -0.06em;
+  color: var(--color-vert);
+}
+
+/* ------------------------------------------------------------------ IA au travail */
+[data-design="blueprint"] .etat-ia {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 11.5px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+[data-design="blueprint"] .etat-ia-signe > span {
+  border-style: dashed;
+}
+[data-design="blueprint"] .bord-ia::before {
+  padding: 1.5px;
+  background: conic-gradient(from var(--angle), transparent 0deg, transparent 180deg, #7fd8ff 280deg, #ffffff 330deg, transparent 360deg);
+}
+[data-design="blueprint"] .bord-ia::after {
+  display: none;
+}
+[data-design="blueprint"] .ligne-balayage {
+  background: var(--cyan) !important;
+  box-shadow: 0 0 12px var(--cyan);
+}
+
+/* ------------------------------------------------------------------ panneaux */
+[data-design="blueprint"] .feuille {
+  border-radius: 0;
+  background: var(--bp-coins), #0c2f63;
+  border: 1px solid rgb(207 230 255 / 0.4);
+}
+[data-design="blueprint"] .feuille-titre {
+  font-family: var(--font-titres);
+  font-weight: 600;
+  font-size: 22px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+[data-design="blueprint"] .feuille-voile {
+  background: rgb(3 19 44 / 0.7);
+}
+:root[data-design="blueprint"] [data-sonner-toaster][data-sonner-theme] {
+  --normal-bg: #0c2f63;
+  --normal-border: #cfe6ff;
+  --normal-text: #eaf2ff;
+  --border-radius: 0px;
+}
+[data-design="blueprint"] .toast-garage {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  box-shadow: 5px 5px 0 rgb(3 19 44 / 0.7);
+}
+
+/* ------------------------------------------------------------------ voitures : fil de fer */
+[data-design="blueprint"] .sil-ombre,
+[data-design="blueprint"] .sil-reflet,
+[data-design="blueprint"] .sil-vitres-reflet,
+[data-design="blueprint"] .sil-montant-ombre,
+[data-design="blueprint"] .sil-poignee {
+  display: none;
+}
+[data-design="blueprint"] .sil-corps {
+  fill-opacity: 0.16;
+  stroke: #cfe6ff;
+  stroke-width: 0.8;
+}
+[data-design="blueprint"] .sil-bas {
+  fill: none;
+  stroke: #cfe6ff;
+  stroke-width: 0.5;
+  opacity: 0.7;
+}
+[data-design="blueprint"] .sil-vitres {
+  fill: rgb(127 216 255 / 0.12);
+  stroke: #cfe6ff;
+  stroke-width: 0.6;
+}
+[data-design="blueprint"] .sil-montant {
+  fill: #cfe6ff;
+  opacity: 0.7;
+}
+[data-design="blueprint"] .sil-ligne {
+  stroke: #cfe6ff;
+  stroke-dasharray: 2 2;
+}
+[data-design="blueprint"] .sil-pneu,
+[data-design="blueprint"] .sil-jante,
+[data-design="blueprint"] .sil-moyeu {
+  fill: #0b2b5c;
+  stroke: #cfe6ff;
+  stroke-width: 0.7;
+}
+[data-design="blueprint"] .sil-pneu-bord {
+  stroke: #cfe6ff;
+  stroke-width: 0.4;
+}
+[data-design="blueprint"] .sil-rayon {
+  stroke: #cfe6ff;
+  stroke-width: 0.4;
+}
+[data-design="blueprint"] .sil-phare,
+[data-design="blueprint"] .sil-phare-coeur {
+  fill: none;
+  stroke: #cfe6ff;
+  stroke-width: 0.5;
+}
+[data-design="blueprint"] .sil-feu {
+  fill: #ff6b3d;
+}
