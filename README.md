@@ -3,6 +3,22 @@
 Application de démo pour un garage indépendant (données fictives) : pièces d'occasion trouvées par l'IA, contrôle technique, atelier en glisser-déposer, factures en vocal, rappels, agenda, clients.
 React + Vite + TypeScript, Tailwind, Framer Motion, dnd-kit, Recharts · Supabase (Postgres, Storage, Edge Functions) · API Anthropic (`claude-sonnet-5-5`, `claude-haiku-5-5`).
 
+## Les 5 designs
+
+Mêmes fonctionnalités, cinq habillages complets. Chacun a sa navigation, son écran de code, ses en-têtes et ses animations () ; les pages communes prennent ses couleurs, ses polices et ses formes via .
+
+| Design | Univers | En ligne |
+|---|---|---|
+|  | Magazine : papier, encre, vermillon, sommaire numéroté | https://garage-marlot-edition.vercel.app |
+|  | Course auto : vert anglais, jaune, damier, feux de départ | https://garage-marlot-grandprix.vercel.app |
+|  | Plan technique : bleu de tirage, cotes, cartouche, voitures en fil de fer | https://garage-marlot-blueprint.vercel.app |
+|  | Plaques émaillées années 50 : pancarte Fermé → Ouvert | https://garage-marlot-email.vercel.app |
+|  | Noir et laiton, studio photo, menu plein écran | https://garage-marlot-carbone.vercel.app |
+
+- **Code d'accès** : à la première ouverture, on choisit un code à 4 chiffres (et on le confirme). Il est redemandé à chaque nouvelle session. « Code oublié ? » efface le code et repart des données de démo, sur cet appareil.
+- **En local** :  puis  (le choix reste en mémoire pour l'onglet).
+- **En ligne** : un projet Vercel par design, avec la variable  (edition, grandprix, blueprint, email ou carbone). Les 5 projets sont reliés à ce dépôt : un push sur  met les 5 liens à jour.
+
 ## 1. Lancer l'application
 
 ```bash

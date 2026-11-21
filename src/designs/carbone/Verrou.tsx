@@ -109,7 +109,7 @@ export function Verrou() {
             ))}
           </div>
 
-          <div className="mt-auto flex items-center justify-between pt-5 lg:mt-6">
+          <div className="mt-auto flex items-center justify-between gap-4 pt-5 lg:mt-6">
             {s.oublier ? (
               <button type="button" onClick={s.oublier} className="cb-micro text-[8.5px] text-doux transition-colors hover:text-texte">
                 Code oublié
