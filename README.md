@@ -5,19 +5,19 @@ React + Vite + TypeScript, Tailwind, Framer Motion, dnd-kit, Recharts · Supabas
 
 ## Les 5 designs
 
-Mêmes fonctionnalités, cinq habillages complets. Chacun a sa navigation, son écran de code, ses en-têtes et ses animations () ; les pages communes prennent ses couleurs, ses polices et ses formes via .
+Mêmes fonctionnalités, cinq habillages complets. Chacun a sa navigation, son écran de code, ses en-têtes et ses animations (`src/designs/<nom>/`) ; les pages communes prennent ses couleurs, ses polices et ses formes via son `theme.css`.
 
 | Design | Univers | En ligne |
 |---|---|---|
-|  | Magazine : papier, encre, vermillon, sommaire numéroté | https://garage-marlot-edition.vercel.app |
-|  | Course auto : vert anglais, jaune, damier, feux de départ | https://garage-marlot-grandprix.vercel.app |
-|  | Plan technique : bleu de tirage, cotes, cartouche, voitures en fil de fer | https://garage-marlot-blueprint.vercel.app |
-|  | Plaques émaillées années 50 : pancarte Fermé → Ouvert | https://garage-marlot-email.vercel.app |
-|  | Noir et laiton, studio photo, menu plein écran | https://garage-marlot-carbone.vercel.app |
+| `edition` | Magazine : papier, encre, vermillon, sommaire numéroté | https://garage-marlot-edition.vercel.app |
+| `grandprix` | Course auto : vert anglais, jaune, damier, feux de départ | https://garage-marlot-grandprix.vercel.app |
+| `blueprint` | Plan technique : bleu de tirage, cotes, cartouche, voitures en fil de fer | https://garage-marlot-blueprint.vercel.app |
+| `email` | Plaques émaillées années 50 : pancarte Fermé → Ouvert | https://garage-marlot-email.vercel.app |
+| `carbone` | Noir et laiton, studio photo, menu plein écran | https://garage-marlot-carbone.vercel.app |
 
 - **Code d'accès** : à la première ouverture, on choisit un code à 4 chiffres (et on le confirme). Il est redemandé à chaque nouvelle session. « Code oublié ? » efface le code et repart des données de démo, sur cet appareil.
-- **En local** :  puis  (le choix reste en mémoire pour l'onglet).
-- **En ligne** : un projet Vercel par design, avec la variable  (edition, grandprix, blueprint, email ou carbone). Les 5 projets sont reliés à ce dépôt : un push sur  met les 5 liens à jour.
+- **En local** : `npm run dev` puis `http://localhost:5173/?design=carbone` (le choix reste en mémoire pour l'onglet).
+- **En ligne** : un projet Vercel par design, avec la variable `VITE_DESIGN` (`edition`, `grandprix`, `blueprint`, `email` ou `carbone`). Les 5 projets sont reliés à ce dépôt : un push sur `main` met les 5 liens à jour.
 
 ## 1. Lancer l'application
 
