@@ -1,0 +1,409 @@
+/* ==================================================================================
+   ÉMAIL — le garage de quartier façon plaques émaillées des années 50.
+   Crème, rouge tomate, bleu marine, vert d'eau, moutarde. Fraunces « soft » pour la
+   lettre peinte, Work Sans pour le texte. Des cadres de plaques, des boutons qui s'enfoncent.
+   ================================================================================== */
+
+:root[data-design="email"] {
+  color-scheme: light;
+
+  --font-sans: "Work Sans Variable", "Work Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-titres: "Fraunces Variable", "Georgia", serif;
+  --font-chiffres: "Fraunces Variable", "Georgia", serif;
+  --font-etiquettes: "Work Sans Variable", ui-sans-serif, sans-serif;
+
+  --color-fond: #f1e6d0;
+  --color-carte: #fcf7ee;
+  --color-carte-2: #f5ecdc;
+  --color-carte-3: #ede1cb;
+  --color-ligne: #dccdb1;
+  --color-ligne-2: #c6b393;
+  --color-texte: #1d2943;
+  --color-doux: #58617a;
+  --color-pale: #8b8f9c;
+  --color-bleu: #d64933;
+  --color-bleu-clair: #b5361f;
+  --color-bleu-fonce: #a52f1b;
+  --color-bleu-texte: #7a2213;
+  --color-vert: #2f7a5a;
+  --color-vert-texte: #22654a;
+  --color-ambre: #e3a72f;
+  --color-ambre-texte: #8a5d00;
+  --color-rouge: #b3261e;
+  --color-rouge-texte: #9e1f17;
+  --color-violet: #6b4f9c;
+  --color-champ: #fffbf3;
+  --color-nav: #1d2943;
+  --color-colonne: #eadcc2;
+  --color-sur-accent: #fff6e6;
+  --color-sur-vert: #fff6e6;
+  --color-sur-ambre: #2a1c00;
+  --color-voile: #1d2943;
+
+  --radius-xs: 3px;
+  --radius-sm: 5px;
+  --radius-md: 7px;
+  --radius-lg: 9px;
+  --radius-xl: 12px;
+  --radius-2xl: 15px;
+  --radius-3xl: 20px;
+  --rayon-bloc: 16px;
+  --rayon-feuille: 22px;
+
+  --anneau: rgb(214 73 51 / 0.2);
+  --ombre-accent: rgb(29 41 67 / 0.35);
+  --graphique-barre: #d64933;
+  --graphique-survol: rgb(29 41 67 / 0.05);
+
+  --haut-mobile: 58px;
+  --bas-mobile: calc(74px + env(safe-area-inset-bottom));
+
+  --marine: #1d2943;
+  --creme: #fff6e6;
+  --tomate: #d64933;
+  --moutarde: #e3a72f;
+  --eau: #1f5e5b;
+  --em-vis: radial-gradient(circle at 40% 35%, #f4efe6 0 1.2px, #a7a296 1.6px 2.6px, #6f6a60 2.8px 3.2px, transparent 3.6px);
+}
+
+/* ------------------------------------------------------------------ fond : papier crème et grain */
+[data-design="email"] body {
+  font-feature-settings: normal;
+  background-color: var(--color-fond);
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.45  0 0 0 0 0.33  0 0 0 0 0.18  0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23g)' opacity='0.14'/></svg>"),
+    radial-gradient(90% 60% at 50% 0%, rgb(255 255 255 / 0.5), transparent 70%);
+}
+[data-design="email"] ::selection {
+  background: #d64933;
+  color: #fff6e6;
+}
+[data-design="email"] :focus-visible {
+  outline: 2.5px solid #1d2943;
+  outline-offset: 2px;
+}
+[data-design="email"] .scrollbar-fine {
+  scrollbar-color: #c6b393 transparent;
+}
+
+/* ------------------------------------------------------------------ lettres peintes */
+[data-design="email"] h1,
+[data-design="email"] h2,
+[data-design="email"] h3,
+[data-design="email"] .em-titre {
+  font-family: var(--font-titres);
+  font-variation-settings:
+    "SOFT" 100,
+    "WONK" 0,
+    "opsz" 72;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+[data-design="email"] h3 {
+  font-variation-settings:
+    "SOFT" 100,
+    "opsz" 24;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+[data-design="email"] .em-script {
+  font-family: var(--font-titres);
+  font-style: italic;
+  font-variation-settings:
+    "SOFT" 100,
+    "WONK" 1,
+    "opsz" 48;
+  font-weight: 600;
+}
+[data-design="email"] .em-capitales {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+[data-design="email"] .tabular {
+  font-variation-settings:
+    "SOFT" 50,
+    "opsz" 24;
+  font-weight: 700;
+}
+
+/* ------------------------------------------------------------------ plaques émaillées */
+[data-design="email"] .carte {
+  background: var(--color-carte);
+  border: 2px solid var(--marine);
+  border-radius: 14px;
+  box-shadow:
+    inset 0 0 0 3px var(--color-carte),
+    inset 0 0 0 4.5px rgb(29 41 67 / 0.22),
+    0 3px 0 var(--marine),
+    0 12px 26px -16px rgb(29 41 67 / 0.55);
+}
+[data-design="email"] .em-vis {
+  background:
+    var(--em-vis) left 9px top 9px / 8px 8px no-repeat,
+    var(--em-vis) right 9px top 9px / 8px 8px no-repeat,
+    var(--em-vis) left 9px bottom 9px / 8px 8px no-repeat,
+    var(--em-vis) right 9px bottom 9px / 8px 8px no-repeat;
+}
+[data-design="email"] .lueur,
+[data-design="email"] .lueur-verte,
+[data-design="email"] .lueur-ambre {
+  box-shadow: none;
+}
+[data-design="email"] .halo {
+  display: none;
+}
+[data-design="email"] .fond-grille {
+  background-image: none;
+}
+[data-design="email"] .texte-degrade {
+  background: none;
+  color: var(--tomate);
+  -webkit-text-fill-color: currentColor;
+  font-style: italic;
+  font-variation-settings:
+    "SOFT" 100,
+    "WONK" 1;
+}
+[data-design="email"] .choix-depart,
+[data-design="email"] .economie-carte {
+  background:
+    var(--em-vis) left 10px top 10px / 8px 8px no-repeat,
+    var(--em-vis) right 10px top 10px / 8px 8px no-repeat,
+    var(--em-vis) left 10px bottom 10px / 8px 8px no-repeat,
+    var(--em-vis) right 10px bottom 10px / 8px 8px no-repeat,
+    var(--color-carte);
+}
+[data-design="email"] .economie-carte {
+  border-color: var(--color-vert);
+  box-shadow:
+    inset 0 0 0 3px var(--color-carte),
+    inset 0 0 0 4.5px rgb(47 122 90 / 0.35),
+    0 3px 0 var(--color-vert),
+    0 14px 30px -16px rgb(47 122 90 / 0.6);
+}
+
+/* ------------------------------------------------------------------ boutons émaillés qui s'enfoncent */
+[data-design="email"] .btn {
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  transition:
+    transform 0.12s,
+    box-shadow 0.12s,
+    background-color 0.2s;
+}
+[data-design="email"] .btn-primaire {
+  background: var(--tomate);
+  color: var(--creme);
+  border: 2px solid var(--marine);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.28),
+    0 3px 0 var(--marine);
+}
+[data-design="email"] .btn-primaire:hover {
+  background: #e05540;
+  filter: none;
+}
+[data-design="email"] .btn-primaire:active,
+[data-design="email"] .btn-secondaire:active,
+[data-design="email"] .btn-vert:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--marine);
+}
+[data-design="email"] .btn-secondaire,
+[data-design="email"] .btn-contour {
+  background: var(--color-carte);
+  border: 2px solid var(--marine);
+  color: var(--marine);
+  box-shadow: 0 3px 0 var(--marine);
+}
+[data-design="email"] .btn-secondaire:hover,
+[data-design="email"] .btn-contour:hover {
+  background: #fffaf1;
+}
+[data-design="email"] .btn-vert {
+  background: var(--color-vert);
+  color: var(--creme);
+  border: 2px solid var(--marine);
+  box-shadow: 0 3px 0 var(--marine);
+}
+[data-design="email"] .btn-ambre {
+  background: var(--moutarde);
+  border: 2px solid var(--marine);
+  box-shadow: 0 3px 0 var(--marine);
+}
+[data-design="email"] .btn-danger {
+  background: transparent;
+  border-color: var(--color-rouge);
+}
+[data-design="email"] .micro {
+  background: var(--tomate);
+  color: var(--creme);
+  border: 2.5px solid var(--marine);
+  box-shadow:
+    0 4px 0 var(--marine),
+    0 0 0 8px rgb(214 73 51 / 0.12);
+}
+[data-design="email"] .micro-actif {
+  background: var(--marine);
+}
+
+/* ------------------------------------------------------------------ petites pièces */
+[data-design="email"] .pastille {
+  border-width: 1.5px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+[data-design="email"] .pastille-bleu {
+  background: var(--tomate);
+  border-color: var(--marine);
+  color: var(--creme);
+}
+[data-design="email"] .tuile {
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  background: var(--color-carte);
+}
+[data-design="email"] .champ {
+  background: var(--color-champ);
+  border: 2px solid var(--color-ligne-2);
+}
+[data-design="email"] .champ:focus {
+  border-color: var(--marine);
+}
+[data-design="email"] .etiquette {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+[data-design="email"] .segmente {
+  background: var(--color-carte-3);
+  border: 2px solid var(--marine);
+  border-radius: 999px;
+}
+[data-design="email"] .segmente-actif {
+  background: var(--marine);
+  border-radius: 999px;
+}
+[data-design="email"] .segmente button {
+  border-radius: 999px;
+}
+[data-design="email"] .segmente button:has(.segmente-actif) {
+  color: var(--creme);
+}
+[data-design="email"] .interrupteur {
+  border: 2px solid var(--marine);
+}
+[data-design="email"] .interrupteur[data-state="checked"] {
+  background: var(--color-vert);
+  border-color: var(--marine);
+}
+[data-design="email"] .progression-pastille {
+  border-radius: 999px;
+  border-width: 2px;
+}
+[data-design="email"] .progression-actif {
+  border-color: var(--marine);
+}
+[data-design="email"] .progression-trait {
+  height: 4px;
+  background: repeating-linear-gradient(90deg, var(--color-ligne-2) 0 6px, transparent 6px 10px);
+}
+
+/* ------------------------------------------------------------------ chiffres */
+[data-design="email"] .kpi {
+  background:
+    var(--em-vis) right 10px bottom 10px / 8px 8px no-repeat,
+    var(--color-carte);
+}
+[data-design="email"] .kpi-titre {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+[data-design="email"] .kpi-valeur {
+  font-family: var(--font-titres);
+  font-variation-settings:
+    "SOFT" 100,
+    "opsz" 72;
+  font-weight: 800;
+  font-size: 40px;
+  line-height: 1;
+}
+[data-design="email"] .kpi-valeur .tabular,
+[data-design="email"] .chiffre-economie .tabular {
+  font-family: inherit;
+  font-variation-settings: inherit;
+  font-weight: inherit;
+}
+[data-design="email"] .chiffre-economie {
+  font-family: var(--font-titres);
+  font-variation-settings:
+    "SOFT" 100,
+    "WONK" 1,
+    "opsz" 144;
+  font-weight: 900;
+  font-size: 78px;
+  color: var(--color-vert);
+}
+
+/* ------------------------------------------------------------------ IA au travail */
+[data-design="email"] .etat-ia {
+  font-weight: 600;
+  color: var(--color-texte);
+}
+[data-design="email"] .etat-ia-signe > span {
+  border-width: 2.5px;
+  border-color: var(--tomate);
+  border-top-color: transparent;
+}
+[data-design="email"] .bord-ia::before {
+  padding: 2.5px;
+  background: conic-gradient(from var(--angle), transparent 0deg, transparent 160deg, #e3a72f 230deg, #d64933 300deg, #1d2943 360deg);
+}
+[data-design="email"] .bord-ia::after {
+  display: none;
+}
+
+/* ------------------------------------------------------------------ panneaux */
+[data-design="email"] .feuille {
+  background: var(--color-carte);
+  border: 2px solid var(--marine);
+}
+[data-design="email"] .feuille-titre {
+  font-family: var(--font-titres);
+  font-variation-settings:
+    "SOFT" 100,
+    "opsz" 48;
+  font-weight: 800;
+  font-size: 24px;
+}
+[data-design="email"] .feuille-voile {
+  background: rgb(29 41 67 / 0.5);
+}
+:root[data-design="email"] [data-sonner-toaster][data-sonner-theme] {
+  --normal-bg: #1d2943;
+  --normal-border: #1d2943;
+  --normal-text: #fff6e6;
+  --border-radius: 14px;
+}
+[data-design="email"] .toast-garage {
+  box-shadow:
+    inset 0 0 0 3px #1d2943,
+    inset 0 0 0 4.5px rgb(255 246 230 / 0.35),
+    0 4px 0 #0f1626,
+    0 18px 40px -14px rgb(29 41 67 / 0.6);
+}
+
+/* ------------------------------------------------------------------ rayons de soleil (affiches) */
+[data-design="email"] .em-soleil {
+  background: repeating-conic-gradient(from 0deg at 50% 50%, rgb(227 167 47 / 0.18) 0deg 6deg, transparent 6deg 15deg);
+  -webkit-mask-image: radial-gradient(circle, #000 0%, transparent 70%);
+  mask-image: radial-gradient(circle, #000 0%, transparent 70%);
+}

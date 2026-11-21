@@ -2,6 +2,7 @@
 // À chaque changement d'étape, l'IA écrit le message au client (envoi automatique ou après validation).
 
 import { useMemo, useState } from "react";
+import { createPortal } from "react-dom";
 import {
   DndContext,
   DragOverlay,
@@ -229,6 +230,7 @@ export default function PageAtelier() {
             <Colonne key={e} etape={e} cartes={parEtape[e]} aTraiter={aTraiter} surOuvrir={setFiche} recente={recente} glisse={actif !== null} />
           ))}
         </div>
+        {createPortal(
         <DragOverlay dropAnimation={{ duration: 320, easing: "cubic-bezier(0.18, 1.25, 0.4, 1)" }}>
           {carteActive ? (
             <CarteVoiture
@@ -238,7 +240,9 @@ export default function PageAtelier() {
               enMain
             />
           ) : null}
-        </DragOverlay>
+        </DragOverlay>,
+          document.body,
+        )}
       </DndContext>
 
       <FeuilleMessage demande={demande} surFermer={() => setDemande(null)} />
